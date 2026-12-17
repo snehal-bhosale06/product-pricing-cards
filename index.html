@@ -4,27 +4,129 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive To-Do List</title>
+    <title>Product Pricing Plans</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
+    <section class="pricing-section">
 
-        <h1>My To-Do List</h1>
-        <p class="subtitle">Organize your daily tasks</p>
+        <h1>Choose Your Perfect Plan</h1>
+        <p class="subtitle">
+            Simple pricing plans for everyone.
+            Choose the best plan for your needs.
+        </p>
 
-        <div class="input-area">
-            <input type="text" id="taskInput" placeholder="Enter your task">
-            <button id="addButton">Add Task</button>
+        <!-- Billing Toggle -->
+        <div class="billing-toggle">
+            <span>Monthly</span>
+
+            <button id="billingToggle"
+                    class="toggle-button"
+                    type="button"
+                    aria-label="Switch billing cycle"
+                    aria-pressed="false">
+                <span class="toggle-circle"></span>
+            </button>
+
+            <span>Yearly</span>
+            <span class="save-text">Save More!</span>
         </div>
 
-        <ul id="taskList"></ul>
+        <!-- Pricing Cards -->
+        <div class="pricing-container">
 
-        <p class="total" id="totalTasks">Total Tasks: 0</p>
+            <!-- Basic Plan -->
+            <div class="pricing-card">
 
-    </div>
+                <h2>Basic</h2>
+                <p class="plan-description">Perfect for beginners</p>
+
+                <h3 class="price"
+                    data-monthly="9"
+                    data-yearly="7">
+                    $9<span>/month</span>
+                </h3>
+
+                <p class="billing-note">Billed monthly</p>
+
+                <ul>
+                    <li>✔ 5 Projects</li>
+                    <li>✔ Basic Support</li>
+                    <li>✔ 10 GB Storage</li>
+                    <li>✔ Basic Features</li>
+                </ul>
+
+                <button class="choose-button" type="button">
+                    Choose Plan
+                </button>
+            </div>
+
+            <!-- Pro Plan -->
+            <div class="pricing-card popular">
+
+                <div class="ribbon">Popular</div>
+
+                <h2>Pro</h2>
+                <p class="plan-description">Best for professionals</p>
+
+                <h3 class="price"
+                    data-monthly="19"
+                    data-yearly="15">
+                    $19<span>/month</span>
+                </h3>
+
+                <p class="billing-note">Billed monthly</p>
+
+                <ul>
+                    <li>✔ 20 Projects</li>
+                    <li>✔ Priority Support</li>
+                    <li>✔ 50 GB Storage</li>
+                    <li>✔ Advanced Features</li>
+                </ul>
+
+                <button class="choose-button" type="button">
+                    Choose Plan
+                </button>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="pricing-card best-value">
+
+                <div class="ribbon">Best Value</div>
+
+                <h2>Premium</h2>
+                <p class="plan-description">Perfect for businesses</p>
+
+                <h3 class="price"
+                    data-monthly="29"
+                    data-yearly="23">
+                    $29<span>/month</span>
+                </h3>
+
+                <p class="billing-note">Billed monthly</p>
+
+                <ul>
+                    <li>✔ Unlimited Projects</li>
+                    <li>✔ 24/7 Support</li>
+                    <li>✔ 100 GB Storage</li>
+                    <li>✔ All Premium Features</li>
+                </ul>
+
+                <button class="choose-button" type="button">
+                    Choose Plan
+                </button>
+            </div>
+
+        </div>
+
+        <p class="footer-text">
+            Simple plans. Great features. No hidden charges.
+        </p>
+
+    </section>
 
     <script src="script.js"></script>
+
 </body>
 </html>
