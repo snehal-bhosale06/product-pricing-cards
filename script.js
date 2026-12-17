@@ -1,96 +1,52 @@
 
-const taskInput = document.getElementById("taskInput");
-const addButton = document.getElementById("addButton");
-const taskList = document.getElementById("taskList");
-const totalTasks = document.getElementById("totalTasks");
+const billingToggle = document.getElementById("billingToggle");
 
-// Load tasks from LocalStorage
-let tasks = JSON.parse(localStorage.getItem("myTasks")) || [];
+const priceElements = document.querySelectorAll(".price");
+const billingNotes = document.querySelectorAll(".billing-note");
 
-// Save tasks in LocalStorage
-function saveTasks() {
-    localStorage.setItem("myTasks", JSON.stringify(tasks));
-}
+let yearly = false;
 
-// Display tasks on the page
-function displayTasks() {
-    taskList.innerHTML = "";
+// Monthly / Yearly Toggle
+billingToggle.addEventListener("click", function() {
 
-    tasks.forEach(function(task, index) {
-        const li = document.createElement("li");
+    yearly = !yearly;
 
-        if (task.completed) {
-            li.classList.add("completed");
+    billingToggle.classList.toggle("active", yearly);
+
+    billingToggle.setAttribute(
+        "aria-pressed",
+        yearly.toString()
+    );
+
+    priceElements.forEach(function(price, index) {
+
+        const monthlyPrice = price.dataset.monthly;
+        const yearlyPrice = price.dataset.yearly;
+
+        if (yearly) {
+            price.innerHTML = "$" + yearlyPrice + "<span>/month</span>";
+            billingNotes[index].textContent =
+                "Billed yearly ($" + (Number(yearlyPrice) * 12) + "/year)";
+        } else {
+            price.innerHTML = "$" + monthlyPrice + "<span>/month</span>";
+            billingNotes[index].textContent = "Billed monthly";
         }
 
-        const span = document.createElement("span");
-        span.className = "task-text";
-        span.textContent = task.text;
-
-        const buttons = document.createElement("div");
-        buttons.className = "task-buttons";
-
-        const doneButton = document.createElement("button");
-        doneButton.textContent = task.completed ? "Undo" : "Done";
-
-        doneButton.addEventListener("click", function() {
-            tasks[index].completed = !tasks[index].completed;
-            saveTasks();
-            displayTasks();
-        });
-
-        const deleteButton = document.createElement("button");
-        deleteButton.textContent = "Delete";
-        deleteButton.className = "delete-btn";
-
-        deleteButton.addEventListener("click", function() {
-            tasks.splice(index, 1);
-            saveTasks();
-            displayTasks();
-        });
-
-        buttons.appendChild(doneButton);
-        buttons.appendChild(deleteButton);
-
-        li.appendChild(span);
-        li.appendChild(buttons);
-
-        taskList.appendChild(li);
     });
 
-    totalTasks.textContent = "Total Tasks: " + tasks.length;
-}
-
-// Add a new task
-function addTask() {
-    const taskText = taskInput.value.trim();
-
-    if (taskText === "") {
-        alert("Please enter a task!");
-        return;
-    }
-
-    tasks.push({
-        text: taskText,
-        completed: false
-    });
-
-    saveTasks();
-    displayTasks();
-
-    taskInput.value = "";
-    taskInput.focus();
-}
-
-// Click event
-addButton.addEventListener("click", addTask);
-
-// Enter key event
-taskInput.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        addTask();
-    }
 });
 
-// Display saved tasks when page loads
-displayTasks();
+// Choose Plan Buttons
+const chooseButtons = document.querySelectorAll(".choose-button");
+
+chooseButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const planName = button.parentElement.querySelector("h2").textContent;
+
+        alert("You selected the " + planName + " plan!");
+
+    });
+
+});
